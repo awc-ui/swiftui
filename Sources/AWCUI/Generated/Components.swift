@@ -35,8 +35,9 @@ public struct AWCAccordionProperties {
     public var `region`: AWCAccordionRegion
     public var `regionThreshold`: Double
     public var `transition`: AWCAccordionTransition
+    public var `value`: AWCValue?
     public var `defaultExpanded`: String
-    public init(`variant`: AWCAccordionVariant = .`filled`, `density`: Double = 0.0, `elevation`: Double = 0.0, `reorderable`: Bool = false, `floating`: Bool = false, `initialX`: Double = 24.0, `initialY`: Double = 24.0, `bringToFront`: Bool = true, `exclusive`: Bool = false, `keepOneExpanded`: Bool = false, `headingLevel`: Double = 3.0, `region`: AWCAccordionRegion = .`auto`, `regionThreshold`: Double = 6.0, `transition`: AWCAccordionTransition = .`expressive`, `defaultExpanded`: String = "") {
+    public init(`variant`: AWCAccordionVariant = .`filled`, `density`: Double = 0.0, `elevation`: Double = 0.0, `reorderable`: Bool = false, `floating`: Bool = false, `initialX`: Double = 24.0, `initialY`: Double = 24.0, `bringToFront`: Bool = true, `exclusive`: Bool = false, `keepOneExpanded`: Bool = false, `headingLevel`: Double = 3.0, `region`: AWCAccordionRegion = .`auto`, `regionThreshold`: Double = 6.0, `transition`: AWCAccordionTransition = .`expressive`, `value`: AWCValue? = nil, `defaultExpanded`: String = "") {
         self.`variant` = `variant`
         self.`density` = `density`
         self.`elevation` = `elevation`
@@ -51,10 +52,11 @@ public struct AWCAccordionProperties {
         self.`region` = `region`
         self.`regionThreshold` = `regionThreshold`
         self.`transition` = `transition`
+        self.`value` = `value`
         self.`defaultExpanded` = `defaultExpanded`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["variant": .string(self.`variant`.rawValue), "density": .number(self.`density`), "elevation": .number(self.`elevation`), "reorderable": .bool(self.`reorderable`), "floating": .bool(self.`floating`), "initialX": .number(self.`initialX`), "initialY": .number(self.`initialY`), "bringToFront": .bool(self.`bringToFront`), "exclusive": .bool(self.`exclusive`), "keepOneExpanded": .bool(self.`keepOneExpanded`), "headingLevel": .number(self.`headingLevel`), "region": .string(self.`region`.rawValue), "regionThreshold": .number(self.`regionThreshold`), "transition": .string(self.`transition`.rawValue), "defaultExpanded": .string(self.`defaultExpanded`)]
+        let entries: [String: AWCValue?] = ["variant": .string(self.`variant`.rawValue), "density": .number(self.`density`), "elevation": .number(self.`elevation`), "reorderable": .bool(self.`reorderable`), "floating": .bool(self.`floating`), "initialX": .number(self.`initialX`), "initialY": .number(self.`initialY`), "bringToFront": .bool(self.`bringToFront`), "exclusive": .bool(self.`exclusive`), "keepOneExpanded": .bool(self.`keepOneExpanded`), "headingLevel": .number(self.`headingLevel`), "region": .string(self.`region`.rawValue), "regionThreshold": .number(self.`regionThreshold`), "transition": .string(self.`transition`.rawValue), "value": self.`value`, "defaultExpanded": .string(self.`defaultExpanded`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -68,7 +70,7 @@ public struct AWCAccordion: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-accordion", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-accordion", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAccordionItemRegionRole: String, CaseIterable, Sendable {
@@ -78,6 +80,7 @@ public enum AWCAccordionItemRegionRole: String, CaseIterable, Sendable {
 }
 
 public struct AWCAccordionItemProperties {
+    public var `value`: String
     public var `headline`: String
     public var `supportingText`: String
     public var `icon`: String
@@ -88,7 +91,8 @@ public struct AWCAccordionItemProperties {
     public var `regionRole`: AWCAccordionItemRegionRole
     public var `contentMaxHeight`: String
     public var `density`: Double
-    public init(`headline`: String = "", `supportingText`: String = "", `icon`: String = "", `expanded`: Bool = false, `disabled`: Bool = false, `headingLevel`: Double = 3.0, `collapsible`: Bool = true, `regionRole`: AWCAccordionItemRegionRole = .`region`, `contentMaxHeight`: String = "", `density`: Double = 0.0) {
+    public init(`value`: String = "", `headline`: String = "", `supportingText`: String = "", `icon`: String = "", `expanded`: Bool = false, `disabled`: Bool = false, `headingLevel`: Double = 3.0, `collapsible`: Bool = true, `regionRole`: AWCAccordionItemRegionRole = .`region`, `contentMaxHeight`: String = "", `density`: Double = 0.0) {
+        self.`value` = `value`
         self.`headline` = `headline`
         self.`supportingText` = `supportingText`
         self.`icon` = `icon`
@@ -101,7 +105,7 @@ public struct AWCAccordionItemProperties {
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["headline": .string(self.`headline`), "supportingText": .string(self.`supportingText`), "icon": .string(self.`icon`), "expanded": .bool(self.`expanded`), "disabled": .bool(self.`disabled`), "headingLevel": .number(self.`headingLevel`), "collapsible": .bool(self.`collapsible`), "regionRole": .string(self.`regionRole`.rawValue), "contentMaxHeight": .string(self.`contentMaxHeight`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["value": .string(self.`value`), "headline": .string(self.`headline`), "supportingText": .string(self.`supportingText`), "icon": .string(self.`icon`), "expanded": .bool(self.`expanded`), "disabled": .bool(self.`disabled`), "headingLevel": .number(self.`headingLevel`), "collapsible": .bool(self.`collapsible`), "regionRole": .string(self.`regionRole`.rawValue), "contentMaxHeight": .string(self.`contentMaxHeight`), "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -115,7 +119,7 @@ public struct AWCAccordionItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-accordion-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-accordion-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAppBarVariant: String, CaseIterable, Sendable {
@@ -172,7 +176,7 @@ public struct AWCAppBar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-app-bar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-app-bar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAreaChartCurve: String, CaseIterable, Sendable {
@@ -294,7 +298,7 @@ public struct AWCAreaChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-area-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-area-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAutocompleteVariant: String, CaseIterable, Sendable {
@@ -419,7 +423,7 @@ public struct AWCAutocomplete: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-autocomplete", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-autocomplete", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAvatarLoading: String, CaseIterable, Sendable {
@@ -473,7 +477,7 @@ public struct AWCAvatar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-avatar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-avatar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCBadgeVariant: String, CaseIterable, Sendable {
@@ -516,7 +520,7 @@ public struct AWCBadge: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-badge", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-badge", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCBarChartZoom: String, CaseIterable, Sendable {
@@ -620,7 +624,7 @@ public struct AWCBarChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-bar-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-bar-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCBottomSheetVariant: String, CaseIterable, Sendable {
@@ -684,7 +688,7 @@ public struct AWCBottomSheet: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-bottom-sheet", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-bottom-sheet", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCBreadcrumbItemProperties {
@@ -725,7 +729,7 @@ public struct AWCBreadcrumbItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-breadcrumb-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-breadcrumb-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCBreadcrumbsProperties {
@@ -760,7 +764,7 @@ public struct AWCBreadcrumbs: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-breadcrumbs", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-breadcrumbs", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCButtonType: String, CaseIterable, Sendable {
@@ -856,7 +860,7 @@ public struct AWCButton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-button", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-button", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCButtonGroupVariant: String, CaseIterable, Sendable {
@@ -914,7 +918,7 @@ public struct AWCButtonGroup: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-button-group", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-button-group", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCCardVariant: String, CaseIterable, Sendable {
@@ -959,7 +963,7 @@ public struct AWCCard: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-card", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-card", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCChartSeriesProperties {
@@ -1028,7 +1032,7 @@ public struct AWCChartSeries: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-chart-series", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-chart-series", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCCheckboxProperties {
@@ -1073,7 +1077,7 @@ public struct AWCCheckbox: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-checkbox", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-checkbox", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCChipVariant: String, CaseIterable, Sendable {
@@ -1141,13 +1145,14 @@ public struct AWCChip: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-chip", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-chip", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCColorPickerProperties {
     public var `locale`: String
     public var `variant`: AWCValue
     public var `value`: String
+    public var `awcManagedValue`: AWCValue?
     public var `format`: AWCValue
     public var `alpha`: Bool
     public var `showHex`: Bool
@@ -1158,10 +1163,11 @@ public struct AWCColorPickerProperties {
     public var `open`: Bool
     public var `dismissOnOutsideClick`: Bool
     public var `density`: Double
-    public init(`locale`: String = "en-US", `variant`: AWCValue = .string("inline"), `value`: String = "#6750A4", `format`: AWCValue = .string("hex"), `alpha`: Bool = false, `showHex`: Bool = true, `showInputs`: Bool = true, `disabled`: Bool = false, `presets`: AWCValue = .string(""), `ariaLabelProp`: String = "Color picker", `open`: Bool = false, `dismissOnOutsideClick`: Bool = false, `density`: Double = 0.0) {
+    public init(`locale`: String = "en-US", `variant`: AWCValue = .string("inline"), `value`: String = "#6750A4", `awcManagedValue`: AWCValue? = nil, `format`: AWCValue = .string("hex"), `alpha`: Bool = false, `showHex`: Bool = true, `showInputs`: Bool = true, `disabled`: Bool = false, `presets`: AWCValue = .string(""), `ariaLabelProp`: String = "Color picker", `open`: Bool = false, `dismissOnOutsideClick`: Bool = false, `density`: Double = 0.0) {
         self.`locale` = `locale`
         self.`variant` = `variant`
         self.`value` = `value`
+        self.`awcManagedValue` = `awcManagedValue`
         self.`format` = `format`
         self.`alpha` = `alpha`
         self.`showHex` = `showHex`
@@ -1174,7 +1180,7 @@ public struct AWCColorPickerProperties {
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["locale": .string(self.`locale`), "variant": self.`variant`, "value": .string(self.`value`), "format": self.`format`, "alpha": .bool(self.`alpha`), "showHex": .bool(self.`showHex`), "showInputs": .bool(self.`showInputs`), "disabled": .bool(self.`disabled`), "presets": self.`presets`, "ariaLabelProp": .string(self.`ariaLabelProp`), "open": .bool(self.`open`), "dismissOnOutsideClick": .bool(self.`dismissOnOutsideClick`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["locale": .string(self.`locale`), "variant": self.`variant`, "value": .string(self.`value`), "awcManagedValue": self.`awcManagedValue`, "format": self.`format`, "alpha": .bool(self.`alpha`), "showHex": .bool(self.`showHex`), "showInputs": .bool(self.`showInputs`), "disabled": .bool(self.`disabled`), "presets": self.`presets`, "ariaLabelProp": .string(self.`ariaLabelProp`), "open": .bool(self.`open`), "dismissOnOutsideClick": .bool(self.`dismissOnOutsideClick`), "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -1188,7 +1194,7 @@ public struct AWCColorPicker: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-color-picker", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-color-picker", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCDatePickerVariant: String, CaseIterable, Sendable {
@@ -1312,13 +1318,12 @@ public struct AWCDatePicker: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-date-picker", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-date-picker", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCDialogProperties {
     public var `open`: Bool
     public var `headline`: String
-    public var `dialogAriaLabel`: String
     public var `icon`: String
     public var `fullscreen`: Bool
     public var `scrimDismissible`: Bool
@@ -1329,10 +1334,9 @@ public struct AWCDialogProperties {
     public var `divider`: Bool
     public var `headerDivider`: Bool
     public var `density`: Double
-    public init(`open`: Bool = false, `headline`: String = "", `dialogAriaLabel`: String = "", `icon`: String = "", `fullscreen`: Bool = false, `scrimDismissible`: Bool = true, `locale`: String = "en-US", `closeLabel`: String = "", `cancelLabel`: String = "", `okLabel`: String = "", `divider`: Bool = false, `headerDivider`: Bool = false, `density`: Double = 0.0) {
+    public init(`open`: Bool = false, `headline`: String = "", `icon`: String = "", `fullscreen`: Bool = false, `scrimDismissible`: Bool = true, `locale`: String = "en-US", `closeLabel`: String = "", `cancelLabel`: String = "", `okLabel`: String = "", `divider`: Bool = false, `headerDivider`: Bool = false, `density`: Double = 0.0) {
         self.`open` = `open`
         self.`headline` = `headline`
-        self.`dialogAriaLabel` = `dialogAriaLabel`
         self.`icon` = `icon`
         self.`fullscreen` = `fullscreen`
         self.`scrimDismissible` = `scrimDismissible`
@@ -1345,7 +1349,7 @@ public struct AWCDialogProperties {
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["open": .bool(self.`open`), "headline": .string(self.`headline`), "dialogAriaLabel": .string(self.`dialogAriaLabel`), "icon": .string(self.`icon`), "fullscreen": .bool(self.`fullscreen`), "scrimDismissible": .bool(self.`scrimDismissible`), "locale": .string(self.`locale`), "closeLabel": .string(self.`closeLabel`), "cancelLabel": .string(self.`cancelLabel`), "okLabel": .string(self.`okLabel`), "divider": .bool(self.`divider`), "headerDivider": .bool(self.`headerDivider`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["open": .bool(self.`open`), "headline": .string(self.`headline`), "icon": .string(self.`icon`), "fullscreen": .bool(self.`fullscreen`), "scrimDismissible": .bool(self.`scrimDismissible`), "locale": .string(self.`locale`), "closeLabel": .string(self.`closeLabel`), "cancelLabel": .string(self.`cancelLabel`), "okLabel": .string(self.`okLabel`), "divider": .bool(self.`divider`), "headerDivider": .bool(self.`headerDivider`), "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -1359,7 +1363,7 @@ public struct AWCDialog: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-dialog", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-dialog", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCDividerProperties {
@@ -1388,7 +1392,7 @@ public struct AWCDivider: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-divider", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-divider", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCFabVariant: String, CaseIterable, Sendable {
@@ -1445,7 +1449,7 @@ public struct AWCFab: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-fab", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-fab", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCFabMenuVariant: String, CaseIterable, Sendable {
@@ -1492,7 +1496,7 @@ public struct AWCFabMenu: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-fab-menu", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-fab-menu", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCFabMenuItemProperties {
@@ -1525,7 +1529,7 @@ public struct AWCFabMenuItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-fab-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-fab-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCIconButtonVariant: String, CaseIterable, Sendable {
@@ -1610,7 +1614,7 @@ public struct AWCIconButton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-icon-button", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-icon-button", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCLineChartCurve: String, CaseIterable, Sendable {
@@ -1736,7 +1740,7 @@ public struct AWCLineChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-line-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-line-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCListProperties {
@@ -1773,7 +1777,7 @@ public struct AWCList: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-list", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-list", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCListItemSelectionMode: String, CaseIterable, Sendable {
@@ -1861,7 +1865,7 @@ public struct AWCListItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-list-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-list-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCLoadingIndicatorVariant: String, CaseIterable, Sendable {
@@ -1893,7 +1897,7 @@ public struct AWCLoadingIndicator: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-loading-indicator", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-loading-indicator", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCMenuPlacement: String, CaseIterable, Sendable {
@@ -1964,7 +1968,7 @@ public struct AWCMenu: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-menu", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-menu", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCMenuItemType: String, CaseIterable, Sendable {
@@ -2031,7 +2035,7 @@ public struct AWCMenuItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCMenuItemGroupProperties {
@@ -2056,7 +2060,7 @@ public struct AWCMenuItemGroup: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-menu-item-group", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-menu-item-group", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCMeterVariant: String, CaseIterable, Sendable {
@@ -2110,7 +2114,7 @@ public struct AWCMeter: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-meter", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-meter", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCMultiSelectVariant: String, CaseIterable, Sendable {
@@ -2173,7 +2177,7 @@ public struct AWCMultiSelectProperties {
     public var `filterable`: Bool
     public var `filterMode`: AWCValue
     public var `rowHeight`: Double?
-    public var `value`: AWCValue
+    public var `value`: AWCValue?
     public var `maxSelected`: Double
     public var `showSelectAll`: Bool
     public var `selectAllLabel`: String
@@ -2200,7 +2204,7 @@ public struct AWCMultiSelectProperties {
     public var `dropdownIcon`: String
     public var `name`: String
     public var `open`: Bool
-    public init(`valueMissingLabel`: String = "Please select at least one option", `reserveSupportingSpace`: Bool = false, `variant`: AWCMultiSelectVariant = .`outlined`, `label`: String = "", `placeholder`: String = "", `supportingText`: String = "", `error`: Bool = false, `errorText`: String = "", `disabled`: Bool = false, `softDisabled`: Bool = false, `required`: Bool = false, `density`: Double = 0.0, `options`: AWCValue = .array([]), `virtualize`: AWCMultiSelectVirtualize = .`auto`, `filterable`: Bool = false, `filterMode`: AWCValue = .string("substring"), `rowHeight`: Double? = nil, `value`: AWCValue = .array([]), `maxSelected`: Double = 0.0, `showSelectAll`: Bool = false, `selectAllLabel`: String = "Select all", `placement`: AWCMultiSelectPlacement = .`bottom_start`, `maxHeight`: Double? = nil, `matchTriggerWidth`: Bool = true, `displayMode`: AWCMultiSelectDisplayMode = .`chips`, `chipOverflow`: AWCMultiSelectChipOverflow = .`count`, `chipPosition`: AWCMultiSelectChipPosition = .`bottom`, `trigger`: AWCMultiSelectTrigger = .`field`, `triggerIcon`: String = "add", `triggerLabel`: String = "", `countFormatter`: AWCValue? = nil, `searchPlaceholder`: String = "Search…", `filterLabel`: String = "", `noResultsText`: String = "No results", `noOptionsText`: String = "No options", `searchingLabel`: String = "Searching", `loadingText`: String = "Loading…", `loading`: Bool = false, `clearable`: Bool = false, `clearIcon`: String = "close", `clearLabel`: String = "Clear selection", `dropdownIcon`: String = "arrow_drop_down", `name`: String = "", `open`: Bool = false) {
+    public init(`valueMissingLabel`: String = "Please select at least one option", `reserveSupportingSpace`: Bool = false, `variant`: AWCMultiSelectVariant = .`outlined`, `label`: String = "", `placeholder`: String = "", `supportingText`: String = "", `error`: Bool = false, `errorText`: String = "", `disabled`: Bool = false, `softDisabled`: Bool = false, `required`: Bool = false, `density`: Double = 0.0, `options`: AWCValue = .array([]), `virtualize`: AWCMultiSelectVirtualize = .`auto`, `filterable`: Bool = false, `filterMode`: AWCValue = .string("substring"), `rowHeight`: Double? = nil, `value`: AWCValue? = nil, `maxSelected`: Double = 0.0, `showSelectAll`: Bool = false, `selectAllLabel`: String = "Select all", `placement`: AWCMultiSelectPlacement = .`bottom_start`, `maxHeight`: Double? = nil, `matchTriggerWidth`: Bool = true, `displayMode`: AWCMultiSelectDisplayMode = .`chips`, `chipOverflow`: AWCMultiSelectChipOverflow = .`count`, `chipPosition`: AWCMultiSelectChipPosition = .`bottom`, `trigger`: AWCMultiSelectTrigger = .`field`, `triggerIcon`: String = "add", `triggerLabel`: String = "", `countFormatter`: AWCValue? = nil, `searchPlaceholder`: String = "Search…", `filterLabel`: String = "", `noResultsText`: String = "No results", `noOptionsText`: String = "No options", `searchingLabel`: String = "Searching", `loadingText`: String = "Loading…", `loading`: Bool = false, `clearable`: Bool = false, `clearIcon`: String = "close", `clearLabel`: String = "Clear selection", `dropdownIcon`: String = "arrow_drop_down", `name`: String = "", `open`: Bool = false) {
         self.`valueMissingLabel` = `valueMissingLabel`
         self.`reserveSupportingSpace` = `reserveSupportingSpace`
         self.`variant` = `variant`
@@ -2261,7 +2265,7 @@ public struct AWCMultiSelect: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-multi-select", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-multi-select", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCNavigationBarProperties {
@@ -2290,7 +2294,7 @@ public struct AWCNavigationBar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-navigation-bar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-navigation-bar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCNavigationRailVariant: String, CaseIterable, Sendable {
@@ -2363,7 +2367,7 @@ public struct AWCNavigationRail: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-navigation-rail", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-navigation-rail", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCNavigationRailTabLabelVisibility: String, CaseIterable, Sendable {
@@ -2414,7 +2418,7 @@ public struct AWCNavigationRailTab: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-navigation-rail-tab", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-navigation-rail-tab", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCNavigationTabProperties {
@@ -2461,7 +2465,7 @@ public struct AWCNavigationTab: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-navigation-tab", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-navigation-tab", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCNumberFieldVariant: String, CaseIterable, Sendable {
@@ -2547,7 +2551,7 @@ public struct AWCNumberField: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-number-field", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-number-field", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCOrganizationChartSelectionMode: String, CaseIterable, Sendable {
@@ -2597,7 +2601,7 @@ public struct AWCOrganizationChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-organization-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-organization-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCOtpFieldValidationType: String, CaseIterable, Sendable {
@@ -2672,7 +2676,7 @@ public struct AWCOtpField: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-otp-field", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-otp-field", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCPieChartLabelMode: String, CaseIterable, Sendable {
@@ -2771,7 +2775,7 @@ public struct AWCPieChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-pie-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-pie-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCPieSliceProperties {
@@ -2808,7 +2812,7 @@ public struct AWCPieSlice: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-pie-slice", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-pie-slice", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCProgressIndicatorVariant: String, CaseIterable, Sendable {
@@ -2862,7 +2866,7 @@ public struct AWCProgressIndicator: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-progress-indicator", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-progress-indicator", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCRadioProperties {
@@ -2899,7 +2903,7 @@ public struct AWCRadio: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-radio", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-radio", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCRatingSize: String, CaseIterable, Sendable {
@@ -2967,7 +2971,7 @@ public struct AWCRating: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-rating", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-rating", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCRippleProperties {
@@ -2990,7 +2994,7 @@ public struct AWCRipple: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-ripple", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-ripple", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSearchVariant: String, CaseIterable, Sendable {
@@ -3092,7 +3096,7 @@ public struct AWCSearch: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-search", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-search", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSegmentedButtonProperties {
@@ -3108,8 +3112,9 @@ public struct AWCSegmentedButtonProperties {
     public var `segmentTotal`: Double
     public var `segmentDensity`: Double
     public var `segmentMultiselect`: Bool
+    public var `groupTabindex`: Double?
     public var `density`: Double
-    public init(`value`: String = "", `selected`: Bool = false, `disabled`: Bool = false, `softDisabled`: Bool = false, `icon`: String = "", `label`: String = "", `noCheckmark`: Bool = false, `ripple`: Bool = true, `segmentIndex`: Double = 0.0, `segmentTotal`: Double = 1.0, `segmentDensity`: Double = 0.0, `segmentMultiselect`: Bool = false, `density`: Double = 0.0) {
+    public init(`value`: String = "", `selected`: Bool = false, `disabled`: Bool = false, `softDisabled`: Bool = false, `icon`: String = "", `label`: String = "", `noCheckmark`: Bool = false, `ripple`: Bool = true, `segmentIndex`: Double = 0.0, `segmentTotal`: Double = 1.0, `segmentDensity`: Double = 0.0, `segmentMultiselect`: Bool = false, `groupTabindex`: Double? = nil, `density`: Double = 0.0) {
         self.`value` = `value`
         self.`selected` = `selected`
         self.`disabled` = `disabled`
@@ -3122,10 +3127,11 @@ public struct AWCSegmentedButtonProperties {
         self.`segmentTotal` = `segmentTotal`
         self.`segmentDensity` = `segmentDensity`
         self.`segmentMultiselect` = `segmentMultiselect`
+        self.`groupTabindex` = `groupTabindex`
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["value": .string(self.`value`), "selected": .bool(self.`selected`), "disabled": .bool(self.`disabled`), "softDisabled": .bool(self.`softDisabled`), "icon": .string(self.`icon`), "label": .string(self.`label`), "noCheckmark": .bool(self.`noCheckmark`), "ripple": .bool(self.`ripple`), "segmentIndex": .number(self.`segmentIndex`), "segmentTotal": .number(self.`segmentTotal`), "segmentDensity": .number(self.`segmentDensity`), "segmentMultiselect": .bool(self.`segmentMultiselect`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["value": .string(self.`value`), "selected": .bool(self.`selected`), "disabled": .bool(self.`disabled`), "softDisabled": .bool(self.`softDisabled`), "icon": .string(self.`icon`), "label": .string(self.`label`), "noCheckmark": .bool(self.`noCheckmark`), "ripple": .bool(self.`ripple`), "segmentIndex": .number(self.`segmentIndex`), "segmentTotal": .number(self.`segmentTotal`), "segmentDensity": .number(self.`segmentDensity`), "segmentMultiselect": .bool(self.`segmentMultiselect`), "groupTabindex": self.`groupTabindex`.map { .number($0) }, "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -3139,18 +3145,20 @@ public struct AWCSegmentedButton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-segmented-button", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-segmented-button", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSegmentedButtonSetProperties {
     public var `multiselect`: Bool
     public var `density`: Double
-    public init(`multiselect`: Bool = false, `density`: Double = 0.0) {
+    public var `value`: AWCValue?
+    public init(`multiselect`: Bool = false, `density`: Double = 0.0, `value`: AWCValue? = nil) {
         self.`multiselect` = `multiselect`
         self.`density` = `density`
+        self.`value` = `value`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["multiselect": .bool(self.`multiselect`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["multiselect": .bool(self.`multiselect`), "density": .number(self.`density`), "value": self.`value`]
         return entries.compactMapValues { $0 }
     }
 }
@@ -3164,7 +3172,7 @@ public struct AWCSegmentedButtonSet: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-segmented-button-set", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-segmented-button-set", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSelectVariant: String, CaseIterable, Sendable {
@@ -3271,7 +3279,7 @@ public struct AWCSelect: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-select", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-select", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSelectOptionProperties {
@@ -3306,7 +3314,7 @@ public struct AWCSelectOption: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-select-option", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-select-option", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSideSheetVariant: String, CaseIterable, Sendable {
@@ -3361,7 +3369,7 @@ public struct AWCSideSheet: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-side-sheet", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-side-sheet", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSkeletonVariant: String, CaseIterable, Sendable {
@@ -3415,7 +3423,7 @@ public struct AWCSkeleton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-skeleton", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-skeleton", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSliderVariant: String, CaseIterable, Sendable {
@@ -3441,6 +3449,7 @@ public struct AWCSliderProperties {
     public var `max`: Double
     public var `value`: Double
     public var `step`: Double
+    public var `awcManagedValue`: AWCValue?
     public var `disabled`: Bool
     public var `name`: String
     public var `nameStart`: String
@@ -3465,11 +3474,12 @@ public struct AWCSliderProperties {
     public var `valueEndText`: String
     public var `controlled`: Bool
     public var `density`: Double
-    public init(`min`: Double = 0.0, `max`: Double = 100.0, `value`: Double = 50.0, `step`: Double = 1.0, `disabled`: Bool = false, `name`: String = "", `nameStart`: String = "", `nameEnd`: String = "", `variant`: AWCSliderVariant = .`standard`, `range`: Bool = false, `stops`: Bool = false, `valueStart`: Double = 0.0, `valueEnd`: Double = 100.0, `size`: AWCSliderSize = .`xs`, `orientation`: AWCSliderOrientation = .`horizontal`, `fullHeight`: Bool = false, `valueIndicator`: Bool = false, `labeled`: Bool = false, `insetIcon`: Bool = false, `icon`: String = "", `sliderAriaLabel`: String = "", `ariaLabelStart`: String = "", `ariaLabelEnd`: String = "", `valueText`: String = "", `valueStartText`: String = "", `valueEndText`: String = "", `controlled`: Bool = false, `density`: Double = 0.0) {
+    public init(`min`: Double = 0.0, `max`: Double = 100.0, `value`: Double = 50.0, `step`: Double = 1.0, `awcManagedValue`: AWCValue? = nil, `disabled`: Bool = false, `name`: String = "", `nameStart`: String = "", `nameEnd`: String = "", `variant`: AWCSliderVariant = .`standard`, `range`: Bool = false, `stops`: Bool = false, `valueStart`: Double = 0.0, `valueEnd`: Double = 100.0, `size`: AWCSliderSize = .`xs`, `orientation`: AWCSliderOrientation = .`horizontal`, `fullHeight`: Bool = false, `valueIndicator`: Bool = false, `labeled`: Bool = false, `insetIcon`: Bool = false, `icon`: String = "", `sliderAriaLabel`: String = "", `ariaLabelStart`: String = "", `ariaLabelEnd`: String = "", `valueText`: String = "", `valueStartText`: String = "", `valueEndText`: String = "", `controlled`: Bool = false, `density`: Double = 0.0) {
         self.`min` = `min`
         self.`max` = `max`
         self.`value` = `value`
         self.`step` = `step`
+        self.`awcManagedValue` = `awcManagedValue`
         self.`disabled` = `disabled`
         self.`name` = `name`
         self.`nameStart` = `nameStart`
@@ -3496,7 +3506,7 @@ public struct AWCSliderProperties {
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["min": .number(self.`min`), "max": .number(self.`max`), "value": .number(self.`value`), "step": .number(self.`step`), "disabled": .bool(self.`disabled`), "name": .string(self.`name`), "nameStart": .string(self.`nameStart`), "nameEnd": .string(self.`nameEnd`), "variant": .string(self.`variant`.rawValue), "range": .bool(self.`range`), "stops": .bool(self.`stops`), "valueStart": .number(self.`valueStart`), "valueEnd": .number(self.`valueEnd`), "size": .string(self.`size`.rawValue), "orientation": .string(self.`orientation`.rawValue), "fullHeight": .bool(self.`fullHeight`), "valueIndicator": .bool(self.`valueIndicator`), "labeled": .bool(self.`labeled`), "insetIcon": .bool(self.`insetIcon`), "icon": .string(self.`icon`), "sliderAriaLabel": .string(self.`sliderAriaLabel`), "ariaLabelStart": .string(self.`ariaLabelStart`), "ariaLabelEnd": .string(self.`ariaLabelEnd`), "valueText": .string(self.`valueText`), "valueStartText": .string(self.`valueStartText`), "valueEndText": .string(self.`valueEndText`), "controlled": .bool(self.`controlled`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["min": .number(self.`min`), "max": .number(self.`max`), "value": .number(self.`value`), "step": .number(self.`step`), "awcManagedValue": self.`awcManagedValue`, "disabled": .bool(self.`disabled`), "name": .string(self.`name`), "nameStart": .string(self.`nameStart`), "nameEnd": .string(self.`nameEnd`), "variant": .string(self.`variant`.rawValue), "range": .bool(self.`range`), "stops": .bool(self.`stops`), "valueStart": .number(self.`valueStart`), "valueEnd": .number(self.`valueEnd`), "size": .string(self.`size`.rawValue), "orientation": .string(self.`orientation`.rawValue), "fullHeight": .bool(self.`fullHeight`), "valueIndicator": .bool(self.`valueIndicator`), "labeled": .bool(self.`labeled`), "insetIcon": .bool(self.`insetIcon`), "icon": .string(self.`icon`), "sliderAriaLabel": .string(self.`sliderAriaLabel`), "ariaLabelStart": .string(self.`ariaLabelStart`), "ariaLabelEnd": .string(self.`ariaLabelEnd`), "valueText": .string(self.`valueText`), "valueStartText": .string(self.`valueStartText`), "valueEndText": .string(self.`valueEndText`), "controlled": .bool(self.`controlled`), "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -3510,7 +3520,7 @@ public struct AWCSlider: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-slider", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-slider", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSnackbarPosition: String, CaseIterable, Sendable {
@@ -3570,7 +3580,7 @@ public struct AWCSnackbar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-snackbar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-snackbar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSparklineVariant: String, CaseIterable, Sendable {
@@ -3638,7 +3648,7 @@ public struct AWCSparkline: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-sparkline", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-sparkline", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSparklinePointProperties {
@@ -3663,7 +3673,7 @@ public struct AWCSparklinePoint: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-sparkline-point", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-sparkline-point", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSplitButtonVariant: String, CaseIterable, Sendable {
@@ -3737,7 +3747,7 @@ public struct AWCSplitButton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-split-button", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-split-button", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCStatusDotShape: String, CaseIterable, Sendable {
@@ -3777,10 +3787,11 @@ public struct AWCStatusDot: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-status-dot", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-status-dot", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCStepProperties {
+    public var `value`: String
     public var `label`: String
     public var `description`: String
     public var `completed`: Bool
@@ -3796,7 +3807,8 @@ public struct AWCStepProperties {
     public var `accessibleName`: String?
     public var `hideActions`: Bool
     public var `density`: Double
-    public init(`label`: String = "", `description`: String = "", `completed`: Bool = false, `active`: Bool = false, `error`: Bool = false, `errorText`: String = "", `disabled`: Bool = false, `optional`: Bool = false, `editable`: Bool = false, `icon`: String = "", `completedIcon`: String = "check", `errorIcon`: String = "priority_high", `accessibleName`: String? = nil, `hideActions`: Bool = false, `density`: Double = 0.0) {
+    public init(`value`: String = "", `label`: String = "", `description`: String = "", `completed`: Bool = false, `active`: Bool = false, `error`: Bool = false, `errorText`: String = "", `disabled`: Bool = false, `optional`: Bool = false, `editable`: Bool = false, `icon`: String = "", `completedIcon`: String = "check", `errorIcon`: String = "priority_high", `accessibleName`: String? = nil, `hideActions`: Bool = false, `density`: Double = 0.0) {
+        self.`value` = `value`
         self.`label` = `label`
         self.`description` = `description`
         self.`completed` = `completed`
@@ -3814,7 +3826,7 @@ public struct AWCStepProperties {
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["label": .string(self.`label`), "description": .string(self.`description`), "completed": .bool(self.`completed`), "active": .bool(self.`active`), "error": .bool(self.`error`), "errorText": .string(self.`errorText`), "disabled": .bool(self.`disabled`), "optional": .bool(self.`optional`), "editable": .bool(self.`editable`), "icon": .string(self.`icon`), "completedIcon": .string(self.`completedIcon`), "errorIcon": .string(self.`errorIcon`), "accessibleName": self.`accessibleName`.map { .string($0) }, "hideActions": .bool(self.`hideActions`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["value": .string(self.`value`), "label": .string(self.`label`), "description": .string(self.`description`), "completed": .bool(self.`completed`), "active": .bool(self.`active`), "error": .bool(self.`error`), "errorText": .string(self.`errorText`), "disabled": .bool(self.`disabled`), "optional": .bool(self.`optional`), "editable": .bool(self.`editable`), "icon": .string(self.`icon`), "completedIcon": .string(self.`completedIcon`), "errorIcon": .string(self.`errorIcon`), "accessibleName": self.`accessibleName`.map { .string($0) }, "hideActions": .bool(self.`hideActions`), "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -3828,7 +3840,7 @@ public struct AWCStep: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-step", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-step", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCStepperOrientation: String, CaseIterable, Sendable {
@@ -3857,6 +3869,7 @@ public struct AWCStepperProperties {
     public var `variant`: AWCStepperVariant
     public var `mode`: AWCStepperMode
     public var `active`: Double
+    public var `activeKey`: String?
     public var `autoComplete`: Bool
     public var `nav`: Bool
     public var `readonly`: Bool
@@ -3874,12 +3887,13 @@ public struct AWCStepperProperties {
     public var `backLabel`: String
     public var `finishLabel`: String
     public var `density`: Double
-    public init(`orientation`: AWCStepperOrientation = .`horizontal`, `indicator`: AWCStepperIndicator = .`numbered`, `variant`: AWCStepperVariant = .`default`, `mode`: AWCStepperMode = .`linear`, `active`: Double = 0.0, `autoComplete`: Bool = true, `nav`: Bool = true, `readonly`: Bool = false, `nextDisabled`: Bool = false, `loading`: Bool = false, `lazy`: Bool = false, `label`: String = "Progress", `stepWord`: String = "Step", `ofWord`: String = "of", `completedWord`: String = "completed", `currentWord`: String = "current", `errorWord`: String = "error", `optionalWord`: String = "Optional", `nextLabel`: String = "Continue", `backLabel`: String = "Back", `finishLabel`: String = "Finish", `density`: Double = 0.0) {
+    public init(`orientation`: AWCStepperOrientation = .`horizontal`, `indicator`: AWCStepperIndicator = .`numbered`, `variant`: AWCStepperVariant = .`default`, `mode`: AWCStepperMode = .`linear`, `active`: Double = 0.0, `activeKey`: String? = nil, `autoComplete`: Bool = true, `nav`: Bool = true, `readonly`: Bool = false, `nextDisabled`: Bool = false, `loading`: Bool = false, `lazy`: Bool = false, `label`: String = "Progress", `stepWord`: String = "Step", `ofWord`: String = "of", `completedWord`: String = "completed", `currentWord`: String = "current", `errorWord`: String = "error", `optionalWord`: String = "Optional", `nextLabel`: String = "Continue", `backLabel`: String = "Back", `finishLabel`: String = "Finish", `density`: Double = 0.0) {
         self.`orientation` = `orientation`
         self.`indicator` = `indicator`
         self.`variant` = `variant`
         self.`mode` = `mode`
         self.`active` = `active`
+        self.`activeKey` = `activeKey`
         self.`autoComplete` = `autoComplete`
         self.`nav` = `nav`
         self.`readonly` = `readonly`
@@ -3899,7 +3913,7 @@ public struct AWCStepperProperties {
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["orientation": .string(self.`orientation`.rawValue), "indicator": .string(self.`indicator`.rawValue), "variant": .string(self.`variant`.rawValue), "mode": .string(self.`mode`.rawValue), "active": .number(self.`active`), "autoComplete": .bool(self.`autoComplete`), "nav": .bool(self.`nav`), "readonly": .bool(self.`readonly`), "nextDisabled": .bool(self.`nextDisabled`), "loading": .bool(self.`loading`), "lazy": .bool(self.`lazy`), "label": .string(self.`label`), "stepWord": .string(self.`stepWord`), "ofWord": .string(self.`ofWord`), "completedWord": .string(self.`completedWord`), "currentWord": .string(self.`currentWord`), "errorWord": .string(self.`errorWord`), "optionalWord": .string(self.`optionalWord`), "nextLabel": .string(self.`nextLabel`), "backLabel": .string(self.`backLabel`), "finishLabel": .string(self.`finishLabel`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["orientation": .string(self.`orientation`.rawValue), "indicator": .string(self.`indicator`.rawValue), "variant": .string(self.`variant`.rawValue), "mode": .string(self.`mode`.rawValue), "active": .number(self.`active`), "activeKey": self.`activeKey`.map { .string($0) }, "autoComplete": .bool(self.`autoComplete`), "nav": .bool(self.`nav`), "readonly": .bool(self.`readonly`), "nextDisabled": .bool(self.`nextDisabled`), "loading": .bool(self.`loading`), "lazy": .bool(self.`lazy`), "label": .string(self.`label`), "stepWord": .string(self.`stepWord`), "ofWord": .string(self.`ofWord`), "completedWord": .string(self.`completedWord`), "currentWord": .string(self.`currentWord`), "errorWord": .string(self.`errorWord`), "optionalWord": .string(self.`optionalWord`), "nextLabel": .string(self.`nextLabel`), "backLabel": .string(self.`backLabel`), "finishLabel": .string(self.`finishLabel`), "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -3913,7 +3927,7 @@ public struct AWCStepper: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-stepper", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-stepper", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSubMenuItemProperties {
@@ -3952,7 +3966,7 @@ public struct AWCSubMenuItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-sub-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-sub-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSwitchProperties {
@@ -3997,7 +4011,7 @@ public struct AWCSwitch: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-switch", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-switch", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTabVariant: String, CaseIterable, Sendable {
@@ -4041,7 +4055,7 @@ public struct AWCTab: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tab", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tab", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTabPanelProperties {
@@ -4064,7 +4078,7 @@ public struct AWCTabPanel: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tab-panel", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tab-panel", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTabPanelsSizing: String, CaseIterable, Sendable {
@@ -4094,7 +4108,7 @@ public struct AWCTabPanels: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tab-panels", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tab-panels", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableScrollbar: String, CaseIterable, Sendable {
@@ -4195,7 +4209,7 @@ public struct AWCTable: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableBodyProperties {
@@ -4218,7 +4232,7 @@ public struct AWCTableBody: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-body", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-body", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableCellAlign: String, CaseIterable, Sendable {
@@ -4297,7 +4311,7 @@ public struct AWCTableCell: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-cell", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-cell", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableContainerVariant: String, CaseIterable, Sendable {
@@ -4345,7 +4359,7 @@ public struct AWCTableContainer: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-container", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-container", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableExpandToggleProperties {
@@ -4370,7 +4384,7 @@ public struct AWCTableExpandToggle: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-expand-toggle", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-expand-toggle", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableFootProperties {
@@ -4393,7 +4407,7 @@ public struct AWCTableFoot: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-foot", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-foot", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableHeadProperties {
@@ -4416,7 +4430,7 @@ public struct AWCTableHead: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-head", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-head", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTablePaginationProperties {
@@ -4432,11 +4446,10 @@ public struct AWCTablePaginationProperties {
     public var `labelNextPage`: String
     public var `labelLastPage`: String
     public var `labelAll`: String
-    public var `label`: String
     public var `compact`: Bool
     public var `disabled`: Bool
     public var `density`: Double
-    public init(`count`: Double = 0.0, `page`: Double = 0.0, `rowsPerPage`: Double = 10.0, `rowsPerPageOptions`: String = "5,10,25,50", `showFirstLast`: Bool = false, `labelDisplayedRows`: String = "%from%–%to% of %count%", `labelRowsPerPage`: String = "Rows per page:", `labelFirstPage`: String = "First page", `labelPreviousPage`: String = "Previous page", `labelNextPage`: String = "Next page", `labelLastPage`: String = "Last page", `labelAll`: String = "All", `label`: String = "Pagination", `compact`: Bool = false, `disabled`: Bool = false, `density`: Double = 0.0) {
+    public init(`count`: Double = 0.0, `page`: Double = 0.0, `rowsPerPage`: Double = 10.0, `rowsPerPageOptions`: String = "5,10,25,50", `showFirstLast`: Bool = false, `labelDisplayedRows`: String = "%from%–%to% of %count%", `labelRowsPerPage`: String = "Rows per page:", `labelFirstPage`: String = "First page", `labelPreviousPage`: String = "Previous page", `labelNextPage`: String = "Next page", `labelLastPage`: String = "Last page", `labelAll`: String = "All", `compact`: Bool = false, `disabled`: Bool = false, `density`: Double = 0.0) {
         self.`count` = `count`
         self.`page` = `page`
         self.`rowsPerPage` = `rowsPerPage`
@@ -4449,13 +4462,12 @@ public struct AWCTablePaginationProperties {
         self.`labelNextPage` = `labelNextPage`
         self.`labelLastPage` = `labelLastPage`
         self.`labelAll` = `labelAll`
-        self.`label` = `label`
         self.`compact` = `compact`
         self.`disabled` = `disabled`
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["count": .number(self.`count`), "page": .number(self.`page`), "rowsPerPage": .number(self.`rowsPerPage`), "rowsPerPageOptions": .string(self.`rowsPerPageOptions`), "showFirstLast": .bool(self.`showFirstLast`), "labelDisplayedRows": .string(self.`labelDisplayedRows`), "labelRowsPerPage": .string(self.`labelRowsPerPage`), "labelFirstPage": .string(self.`labelFirstPage`), "labelPreviousPage": .string(self.`labelPreviousPage`), "labelNextPage": .string(self.`labelNextPage`), "labelLastPage": .string(self.`labelLastPage`), "labelAll": .string(self.`labelAll`), "label": .string(self.`label`), "compact": .bool(self.`compact`), "disabled": .bool(self.`disabled`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["count": .number(self.`count`), "page": .number(self.`page`), "rowsPerPage": .number(self.`rowsPerPage`), "rowsPerPageOptions": .string(self.`rowsPerPageOptions`), "showFirstLast": .bool(self.`showFirstLast`), "labelDisplayedRows": .string(self.`labelDisplayedRows`), "labelRowsPerPage": .string(self.`labelRowsPerPage`), "labelFirstPage": .string(self.`labelFirstPage`), "labelPreviousPage": .string(self.`labelPreviousPage`), "labelNextPage": .string(self.`labelNextPage`), "labelLastPage": .string(self.`labelLastPage`), "labelAll": .string(self.`labelAll`), "compact": .bool(self.`compact`), "disabled": .bool(self.`disabled`), "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -4469,7 +4481,7 @@ public struct AWCTablePagination: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-pagination", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-pagination", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableRowRowgroup: String, CaseIterable, Sendable {
@@ -4514,7 +4526,7 @@ public struct AWCTableRow: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-row", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-row", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableSortLabelDefaultOrder: String, CaseIterable, Sendable {
@@ -4578,7 +4590,7 @@ public struct AWCTableSortLabel: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-sort-label", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-sort-label", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableToolbarProperties {
@@ -4613,7 +4625,7 @@ public struct AWCTableToolbar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-toolbar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-toolbar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTabsVariant: String, CaseIterable, Sendable {
@@ -4656,7 +4668,7 @@ public struct AWCTabs: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tabs", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tabs", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTextFieldVariant: String, CaseIterable, Sendable {
@@ -4794,13 +4806,14 @@ public struct AWCTextField: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-text-field", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-text-field", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTimePickerProperties {
     public var `variant`: AWCValue
     public var `format`: AWCValue
     public var `value`: String
+    public var `awcManagedValue`: AWCValue?
     public var `name`: String
     public var `min`: String
     public var `max`: String
@@ -4834,10 +4847,11 @@ public struct AWCTimePickerProperties {
     public var `orientation`: AWCValue
     public var `responsive`: Bool
     public var `density`: Double
-    public init(`variant`: AWCValue = .string("input"), `format`: AWCValue = .string("12h"), `value`: String = "", `name`: String = "", `min`: String = "", `max`: String = "", `required`: Bool = false, `label`: String = "Select time", `supportingText`: String = "", `error`: Bool = false, `errorText`: String = "", `reserveSupportingSpace`: Bool = false, `headline`: String = "", `headlineInputLabel`: String = "Enter time", `headlineDialLabel`: String = "Select time", `valueMissingLabel`: String = "Please select a time.", `rangeUnderflowLabel`: String = "Please select a time at or after {min}.", `rangeOverflowLabel`: String = "Please select a time at or before {max}.", `rangeOutsideLabel`: String = "Please select a time at or after {min} or at or before {max}.", `disabled`: Bool = false, `open`: Bool = false, `minuteStep`: Double = 1.0, `cancelLabel`: String = "Cancel", `okLabel`: String = "OK", `hideTrigger`: Bool = false, `amLabel`: String = "AM", `pmLabel`: String = "PM", `hourLabel`: String = "Hour", `minuteLabel`: String = "Minute", `toggleDialLabel`: String = "Toggle dial picker", `toggleInputLabel`: String = "Toggle keyboard input", `periodLabel`: String = "Period", `periodLayout`: AWCValue = .string("vertical"), `orientation`: AWCValue = .string("vertical"), `responsive`: Bool = false, `density`: Double = 0.0) {
+    public init(`variant`: AWCValue = .string("input"), `format`: AWCValue = .string("12h"), `value`: String = "", `awcManagedValue`: AWCValue? = nil, `name`: String = "", `min`: String = "", `max`: String = "", `required`: Bool = false, `label`: String = "Select time", `supportingText`: String = "", `error`: Bool = false, `errorText`: String = "", `reserveSupportingSpace`: Bool = false, `headline`: String = "", `headlineInputLabel`: String = "Enter time", `headlineDialLabel`: String = "Select time", `valueMissingLabel`: String = "Please select a time.", `rangeUnderflowLabel`: String = "Please select a time at or after {min}.", `rangeOverflowLabel`: String = "Please select a time at or before {max}.", `rangeOutsideLabel`: String = "Please select a time at or after {min} or at or before {max}.", `disabled`: Bool = false, `open`: Bool = false, `minuteStep`: Double = 1.0, `cancelLabel`: String = "Cancel", `okLabel`: String = "OK", `hideTrigger`: Bool = false, `amLabel`: String = "AM", `pmLabel`: String = "PM", `hourLabel`: String = "Hour", `minuteLabel`: String = "Minute", `toggleDialLabel`: String = "Toggle dial picker", `toggleInputLabel`: String = "Toggle keyboard input", `periodLabel`: String = "Period", `periodLayout`: AWCValue = .string("vertical"), `orientation`: AWCValue = .string("vertical"), `responsive`: Bool = false, `density`: Double = 0.0) {
         self.`variant` = `variant`
         self.`format` = `format`
         self.`value` = `value`
+        self.`awcManagedValue` = `awcManagedValue`
         self.`name` = `name`
         self.`min` = `min`
         self.`max` = `max`
@@ -4873,7 +4887,7 @@ public struct AWCTimePickerProperties {
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["variant": self.`variant`, "format": self.`format`, "value": .string(self.`value`), "name": .string(self.`name`), "min": .string(self.`min`), "max": .string(self.`max`), "required": .bool(self.`required`), "label": .string(self.`label`), "supportingText": .string(self.`supportingText`), "error": .bool(self.`error`), "errorText": .string(self.`errorText`), "reserveSupportingSpace": .bool(self.`reserveSupportingSpace`), "headline": .string(self.`headline`), "headlineInputLabel": .string(self.`headlineInputLabel`), "headlineDialLabel": .string(self.`headlineDialLabel`), "valueMissingLabel": .string(self.`valueMissingLabel`), "rangeUnderflowLabel": .string(self.`rangeUnderflowLabel`), "rangeOverflowLabel": .string(self.`rangeOverflowLabel`), "rangeOutsideLabel": .string(self.`rangeOutsideLabel`), "disabled": .bool(self.`disabled`), "open": .bool(self.`open`), "minuteStep": .number(self.`minuteStep`), "cancelLabel": .string(self.`cancelLabel`), "okLabel": .string(self.`okLabel`), "hideTrigger": .bool(self.`hideTrigger`), "amLabel": .string(self.`amLabel`), "pmLabel": .string(self.`pmLabel`), "hourLabel": .string(self.`hourLabel`), "minuteLabel": .string(self.`minuteLabel`), "toggleDialLabel": .string(self.`toggleDialLabel`), "toggleInputLabel": .string(self.`toggleInputLabel`), "periodLabel": .string(self.`periodLabel`), "periodLayout": self.`periodLayout`, "orientation": self.`orientation`, "responsive": .bool(self.`responsive`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["variant": self.`variant`, "format": self.`format`, "value": .string(self.`value`), "awcManagedValue": self.`awcManagedValue`, "name": .string(self.`name`), "min": .string(self.`min`), "max": .string(self.`max`), "required": .bool(self.`required`), "label": .string(self.`label`), "supportingText": .string(self.`supportingText`), "error": .bool(self.`error`), "errorText": .string(self.`errorText`), "reserveSupportingSpace": .bool(self.`reserveSupportingSpace`), "headline": .string(self.`headline`), "headlineInputLabel": .string(self.`headlineInputLabel`), "headlineDialLabel": .string(self.`headlineDialLabel`), "valueMissingLabel": .string(self.`valueMissingLabel`), "rangeUnderflowLabel": .string(self.`rangeUnderflowLabel`), "rangeOverflowLabel": .string(self.`rangeOverflowLabel`), "rangeOutsideLabel": .string(self.`rangeOutsideLabel`), "disabled": .bool(self.`disabled`), "open": .bool(self.`open`), "minuteStep": .number(self.`minuteStep`), "cancelLabel": .string(self.`cancelLabel`), "okLabel": .string(self.`okLabel`), "hideTrigger": .bool(self.`hideTrigger`), "amLabel": .string(self.`amLabel`), "pmLabel": .string(self.`pmLabel`), "hourLabel": .string(self.`hourLabel`), "minuteLabel": .string(self.`minuteLabel`), "toggleDialLabel": .string(self.`toggleDialLabel`), "toggleInputLabel": .string(self.`toggleInputLabel`), "periodLabel": .string(self.`periodLabel`), "periodLayout": self.`periodLayout`, "orientation": self.`orientation`, "responsive": .bool(self.`responsive`), "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -4887,7 +4901,7 @@ public struct AWCTimePicker: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-time-picker", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-time-picker", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCToolbarVariant: String, CaseIterable, Sendable {
@@ -4951,7 +4965,7 @@ public struct AWCToolbar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-toolbar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-toolbar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTooltipVariant: String, CaseIterable, Sendable {
@@ -4960,6 +4974,7 @@ public enum AWCTooltipVariant: String, CaseIterable, Sendable {
 }
 
 public struct AWCTooltipProperties {
+    public var `anchor`: String
     public var `text`: String
     public var `subhead`: String
     public var `variant`: AWCTooltipVariant
@@ -4972,7 +4987,8 @@ public struct AWCTooltipProperties {
     public var `hideDelay`: Double
     public var `disabled`: Bool
     public var `density`: Double
-    public init(`text`: String = "", `subhead`: String = "", `variant`: AWCTooltipVariant = .`plain`, `position`: AWCValue = .string("top"), `autoPosition`: Bool = true, `offset`: Double = 8.0, `crossOffset`: Double = 0.0, `open`: Bool = false, `showDelay`: Double = 500.0, `hideDelay`: Double = 200.0, `disabled`: Bool = false, `density`: Double = 0.0) {
+    public init(`anchor`: String = "", `text`: String = "", `subhead`: String = "", `variant`: AWCTooltipVariant = .`plain`, `position`: AWCValue = .string("top"), `autoPosition`: Bool = true, `offset`: Double = 8.0, `crossOffset`: Double = 0.0, `open`: Bool = false, `showDelay`: Double = 500.0, `hideDelay`: Double = 200.0, `disabled`: Bool = false, `density`: Double = 0.0) {
+        self.`anchor` = `anchor`
         self.`text` = `text`
         self.`subhead` = `subhead`
         self.`variant` = `variant`
@@ -4987,7 +5003,7 @@ public struct AWCTooltipProperties {
         self.`density` = `density`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["text": .string(self.`text`), "subhead": .string(self.`subhead`), "variant": .string(self.`variant`.rawValue), "position": self.`position`, "autoPosition": .bool(self.`autoPosition`), "offset": .number(self.`offset`), "crossOffset": .number(self.`crossOffset`), "open": .bool(self.`open`), "showDelay": .number(self.`showDelay`), "hideDelay": .number(self.`hideDelay`), "disabled": .bool(self.`disabled`), "density": .number(self.`density`)]
+        let entries: [String: AWCValue?] = ["anchor": .string(self.`anchor`), "text": .string(self.`text`), "subhead": .string(self.`subhead`), "variant": .string(self.`variant`.rawValue), "position": self.`position`, "autoPosition": .bool(self.`autoPosition`), "offset": .number(self.`offset`), "crossOffset": .number(self.`crossOffset`), "open": .bool(self.`open`), "showDelay": .number(self.`showDelay`), "hideDelay": .number(self.`hideDelay`), "disabled": .bool(self.`disabled`), "density": .number(self.`density`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -5001,7 +5017,7 @@ public struct AWCTooltip: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tooltip", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tooltip", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTransferListProperties {
@@ -5028,8 +5044,7 @@ public struct AWCTransferListProperties {
     public var `moveLeftLabel`: String
     public var `moveAllRightLabel`: String
     public var `moveAllLeftLabel`: String
-    public var `selectAllLabel`: String
-    public init(`items`: AWCValue = .array([]), `value`: AWCValue = .array([]), `sourceTitle`: String = "Choices", `targetTitle`: String = "Chosen", `searchable`: Bool = true, `sourceSearchPlaceholder`: String = "Search choices", `targetSearchPlaceholder`: String = "Search chosen", `showSelectAll`: Bool = true, `searchIcon`: String = "search", `moveRightIcon`: String = "chevron_right", `moveLeftIcon`: String = "chevron_left", `moveAllRightIcon`: String = "keyboard_double_arrow_right", `moveAllLeftIcon`: String = "keyboard_double_arrow_left", `emptyIcon`: String = "", `emptyText`: String = "No items", `countTemplate`: String = "{checked}/{total} selected", `density`: Double = 0.0, `disabled`: Bool = false, `singleStepOnly`: Bool = false, `moveRightLabel`: String = "Move selected to target", `moveLeftLabel`: String = "Move selected to source", `moveAllRightLabel`: String = "Move all to target", `moveAllLeftLabel`: String = "Move all to source", `selectAllLabel`: String = "Select all {title}") {
+    public init(`items`: AWCValue = .array([]), `value`: AWCValue = .array([]), `sourceTitle`: String = "Choices", `targetTitle`: String = "Chosen", `searchable`: Bool = true, `sourceSearchPlaceholder`: String = "Search choices", `targetSearchPlaceholder`: String = "Search chosen", `showSelectAll`: Bool = true, `searchIcon`: String = "search", `moveRightIcon`: String = "chevron_right", `moveLeftIcon`: String = "chevron_left", `moveAllRightIcon`: String = "keyboard_double_arrow_right", `moveAllLeftIcon`: String = "keyboard_double_arrow_left", `emptyIcon`: String = "", `emptyText`: String = "No items", `countTemplate`: String = "{checked}/{total} selected", `density`: Double = 0.0, `disabled`: Bool = false, `singleStepOnly`: Bool = false, `moveRightLabel`: String = "Move selected to target", `moveLeftLabel`: String = "Move selected to source", `moveAllRightLabel`: String = "Move all to target", `moveAllLeftLabel`: String = "Move all to source") {
         self.`items` = `items`
         self.`value` = `value`
         self.`sourceTitle` = `sourceTitle`
@@ -5053,10 +5068,9 @@ public struct AWCTransferListProperties {
         self.`moveLeftLabel` = `moveLeftLabel`
         self.`moveAllRightLabel` = `moveAllRightLabel`
         self.`moveAllLeftLabel` = `moveAllLeftLabel`
-        self.`selectAllLabel` = `selectAllLabel`
     }
     public var values: [String: AWCValue] {
-        let entries: [String: AWCValue?] = ["items": self.`items`, "value": self.`value`, "sourceTitle": .string(self.`sourceTitle`), "targetTitle": .string(self.`targetTitle`), "searchable": .bool(self.`searchable`), "sourceSearchPlaceholder": .string(self.`sourceSearchPlaceholder`), "targetSearchPlaceholder": .string(self.`targetSearchPlaceholder`), "showSelectAll": .bool(self.`showSelectAll`), "searchIcon": .string(self.`searchIcon`), "moveRightIcon": .string(self.`moveRightIcon`), "moveLeftIcon": .string(self.`moveLeftIcon`), "moveAllRightIcon": .string(self.`moveAllRightIcon`), "moveAllLeftIcon": .string(self.`moveAllLeftIcon`), "emptyIcon": .string(self.`emptyIcon`), "emptyText": .string(self.`emptyText`), "countTemplate": .string(self.`countTemplate`), "density": .number(self.`density`), "disabled": .bool(self.`disabled`), "singleStepOnly": .bool(self.`singleStepOnly`), "moveRightLabel": .string(self.`moveRightLabel`), "moveLeftLabel": .string(self.`moveLeftLabel`), "moveAllRightLabel": .string(self.`moveAllRightLabel`), "moveAllLeftLabel": .string(self.`moveAllLeftLabel`), "selectAllLabel": .string(self.`selectAllLabel`)]
+        let entries: [String: AWCValue?] = ["items": self.`items`, "value": self.`value`, "sourceTitle": .string(self.`sourceTitle`), "targetTitle": .string(self.`targetTitle`), "searchable": .bool(self.`searchable`), "sourceSearchPlaceholder": .string(self.`sourceSearchPlaceholder`), "targetSearchPlaceholder": .string(self.`targetSearchPlaceholder`), "showSelectAll": .bool(self.`showSelectAll`), "searchIcon": .string(self.`searchIcon`), "moveRightIcon": .string(self.`moveRightIcon`), "moveLeftIcon": .string(self.`moveLeftIcon`), "moveAllRightIcon": .string(self.`moveAllRightIcon`), "moveAllLeftIcon": .string(self.`moveAllLeftIcon`), "emptyIcon": .string(self.`emptyIcon`), "emptyText": .string(self.`emptyText`), "countTemplate": .string(self.`countTemplate`), "density": .number(self.`density`), "disabled": .bool(self.`disabled`), "singleStepOnly": .bool(self.`singleStepOnly`), "moveRightLabel": .string(self.`moveRightLabel`), "moveLeftLabel": .string(self.`moveLeftLabel`), "moveAllRightLabel": .string(self.`moveAllRightLabel`), "moveAllLeftLabel": .string(self.`moveAllLeftLabel`)]
         return entries.compactMapValues { $0 }
     }
 }
@@ -5070,5 +5084,5 @@ public struct AWCTransferList: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-transfer-list", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-transfer-list", properties: properties.values, children: children, onEvent: onEvent) }
 }

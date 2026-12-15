@@ -50,7 +50,7 @@ struct AWCAccordionInteractionTiming: Equatable {
     }
 }
 
-/// Header surface: md-ripple then the state layer (source DOM order), the
+/// Header surface: awc-ripple then the state layer (source DOM order), the
 /// focus ring and the shared clip. State-layer opacity follows the source
 /// cascade (hover .08 < focus-visible .12 < active .12) on the effects
 /// transition. While lifted the header has `pointer-events: none`, which drops
@@ -185,4 +185,3 @@ struct AWCAccordionGrip: View {
         .task(id: targets) { await Task.yield(); if !Task.isCancelled { apply(targets) } }
     }
 }
-
